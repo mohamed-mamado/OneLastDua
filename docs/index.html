@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneLastDua</title>
+<meta name="description" content="A free Discord bot that reminds you to read the Kaffarat al-Majlis dua when you leave a voice channel.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="OneLastDua">
+<meta property="og:description" content="A gentle dua reminder when you leave a Discord voice call.">
+<meta property="og:image" content="images/social-preview.png">
+<!-- No trackers, no analytics, no outside fonts or scripts. -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="favicon.png" alt="" width="28" height="28"> OneLastDua</a>
+    <a class="link" href="#add">Add</a>
+    <a class="link" href="#use">Use</a>
+    <a class="link" href="#admins">Admins</a>
+    <a class="link" href="#privacy">Privacy</a>
+    <a class="link" href="#install">Run your own</a>
+    <a class="link" href="#help">Help</a>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+<header class="hero">
+  <img class="logo" src="images/icon.png" alt="OneLastDua icon: hands raised in dua holding gold prayer beads" width="132" height="132">
+  <h1>OneLastDua</h1>
+  <p class="lead">When you leave a Discord voice channel, OneLastDua reminds you to read
+  the dua of <em>Kaffarat al-Majlis</em>, the expiation of the gathering.</p>
+  <p class="lead lead-ar" lang="ar" dir="rtl">اختم مكالماتك على ديسكورد بالخير: يذكّرك <span dir="ltr">OneLastDua</span> بدعاء كفارة المجلس كلما خرجت</p>
+  <div class="dua" lang="ar">
+    <span class="line">سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ</span>
+    <span class="line">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا أَنْتَ</span>
+    <span class="line">أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ</span>
+    <small>“Glory be to You, O Allah, and praise be to You. I bear witness that there is no god
+    but You. I seek Your forgiveness and repent to You.” Jami` at-Tirmidhi 3433</small>
+  </div>
+
+  <details class="hadith">
+    <summary>The hadith and its source</summary>
+    <p lang="ar" dir="rtl" class="hadith-text">عَنْ أَبِي هُرَيْرَةَ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم: «مَن جلسَ في مجلِسٍ فَكَثرَ فيهِ لغطُهُ ، فقالَ قبلَ أن يقومَ من مجلسِهِ ذلِكَ : سُبحانَكَ اللَّهمَّ وبحمدِكَ ، أشهدُ أن لا إلَهَ إلَّا أنتَ أستغفرُكَ وأتوبُ إليكَ ، إلَّا غُفِرَ لَهُ ما كانَ في مجلِسِهِ ذلِكَ»</p>
+    <div class="table-scroll"><table lang="ar" dir="rtl">
+      <tr><th>الراوي</th><td>أبو هريرة</td></tr>
+      <tr><th>المحدث</th><td>الألباني</td></tr>
+      <tr><th>المصدر</th><td>صحيح الترمذي، الصفحة أو الرقم: 3433</td></tr>
+      <tr><th>خلاصة حكم المحدث</th><td>صحيح</td></tr>
+      <tr><th>التخريج</th><td>أخرجه الترمذي (3433) واللفظ له، والنسائي في ((السنن الكبرى)) (10230)، وأحمد (10415) باختلاف يسير.</td></tr>
+    </table></div>
+    <p class="sources">Sources: <a href="https://dorar.net/hadith/sharh/77061" lang="ar">الدرر السنية</a> ·
+    in English: <a href="https://sunnah.com/tirmidhi:3433">Jami` at-Tirmidhi 3433 on sunnah.com</a></p>
+  </details>
+
+  <p class="cta">
+    <a class="button big" href="https://discord.com/oauth2/authorize?client_id=1577787824407576757">Add to Discord</a>
+  </p>
+  <p class="sub">Free. Nothing to install. Prefer to run it yourself?
+  <a href="https://github.com/mohamed-mamado/OneLastDua/releases/latest">Download the app</a> ·
+  <a href="#install">setup guide</a>.</p>
+</header>
+
+<!-- ============================================================ HOW IT WORKS -->
+<section id="how">
+  <h2>How it works</h2>
+  <div class="table-scroll"><table>
+    <tr><th>Opt-in only</th><td>Nobody gets anything until they turn it on themselves with <code>/onelastdua</code>.</td></tr>
+    <tr><th>Your choice</th><td>Get the dua by direct message, in a server channel, or on Telegram, after calls of any length you choose.</td></tr>
+    <tr><th>Remind friends</th><td><code>/dua-all</code> posts the dua in the call’s chat, mentioning everyone in the call.</td></tr>
+    <tr><th>Private</th><td>No messages, no voice, no usernames are ever stored. <a href="#privacy">Details</a>.</td></tr>
+  </table></div>
+</section>
+
+
+<!-- ============================================================ ADD -->
+<section id="add">
+  <h2>Add it to your server</h2>
+  <ol class="steps">
+    <li>
+      <h3>Invite the bot</h3>
+      <p>Press <a href="https://discord.com/oauth2/authorize?client_id=1577787824407576757">Add to Discord</a>, choose your server, and press <strong>Authorize</strong>.
+      You need the <em>Manage Server</em> permission in that server.</p>
+    </li>
+    <li>
+      <h3>Turn it on for yourself</h3>
+      <p>Type <code>/onelastdua</code> in the server and answer five quick questions.
+      Tell your friends: everyone turns it on for themselves. See the <a href="#use">user guide</a>.</p>
+    </li>
+  </ol>
+</section>
+
+
+<!-- ============================================================ USE -->
+<section id="use">
+  <h2>User guide</h2>
+  <p class="intro">For everyone in a server that has OneLastDua.</p>
+
+  <h3>Turn it on: <code>/onelastdua</code></h3>
+  <p>Type <code>/onelastdua</code> in any channel of the server. Only you see the answer. Five quick steps:</p>
+  <ol>
+    <li><strong>Apply to:</strong> all your servers, or only this one.</li>
+    <li><strong>Where to send the dua:</strong> direct message, the server’s bot channel, or Telegram (when the bot offers it).</li>
+    <li><strong>Minimum time in the call:</strong> always, or only after 5 minutes up to 24 hours.</li>
+    <li><strong>Moved to another voice channel:</strong> send the dua or not.</li>
+    <li><strong>Moved to the AFK channel:</strong> send the dua or not.</li>
+  </ol>
+  <p>Run <code>/onelastdua</code> again anytime to see your settings, change them, pause reminders, or
+  <strong>delete my data</strong>.</p>
+
+  <h3>When the dua is sent</h3>
+  <div class="table-scroll"><table>
+    <tr><th>You…</th><th>Result</th></tr>
+    <tr><td>leave voice</td><td>The dua, if you stayed at least your minimum time.</td></tr>
+    <tr><td>move to another channel</td><td>The dua only if you turned that on; the timer starts again.</td></tr>
+    <tr><td>are moved to the AFK channel</td><td>The dua if you turned that on.</td></tr>
+    <tr><td>mute, deafen, share your screen</td><td>Nothing changes.</td></tr>
+  </table></div>
+
+  <h3>Remind the whole call: <code>/dua-all</code></h3>
+  <p>Type <code>/dua-all</code> in the voice channel’s own chat. The bot posts the dua there once and mentions
+  everyone in the call. It can be used once a minute per voice channel.</p>
+
+  <h3>Didn’t get a DM?</h3>
+  <ul>
+    <li><strong>Allow DMs from the server:</strong> click the server’s name → <strong>Privacy Settings</strong> → turn on <strong>Direct Messages</strong>.</li>
+    <li><strong>Check your spam:</strong> Discord can put messages from bots in <strong>Message Requests → Spam</strong>.
+    The filter is in <strong>User Settings → Content &amp; Social</strong>.</li>
+    <li>Or choose the server’s bot channel or Telegram instead, with <code>/onelastdua</code>.</li>
+  </ul>
+  <h3 id="telegram">Get it on Telegram</h3>
+  <ol>
+    <li>Run <code>/onelastdua</code>, choose <strong>Telegram</strong>, and finish the steps.</li>
+    <li>Press <strong>Open in Telegram</strong>, then <strong>Start</strong>. Telegram answers “Linked!”.</li>
+  </ol>
+  <p>The bot only learns your Telegram chat number. It never asks for your phone number.</p>
+
+</section>
+
+
+<!-- ============================================================ ADMINS -->
+<section id="admins">
+  <h2>For server admins</h2>
+  <p class="intro">Adding the bot does nothing on its own: members only get reminders after
+  they turn them on themselves. The bot never messages anyone who didn’t.</p>
+  <h3>Optional: choose a bot channel</h3>
+      <p>Members can get their reminders in a server channel instead of by DM. To allow that, a server admin
+      (with <em>Manage Server</em>) runs <code>/onelastdua</code> → <strong>Server settings</strong> and picks a channel,
+      for example <code>#onelastdua</code>. The bot posts a test message there right away.</p>
+      <ul>
+        <li>Pick a channel <strong>every member can see</strong>: a reminder in a channel someone can’t see never reaches them.</li>
+        <li>In private channels or categories, give the bot’s role <strong>View Channel</strong> and <strong>Send Messages</strong> there
+        (<a href="#private-channels">how</a>).</li>
+        <li><strong>AFK channel:</strong> nothing to set up. The bot reads your server’s AFK channel from Discord.</li>
+        <li><strong>Server Settings → Integrations</strong> in Discord controls who may <em>use</em> the commands and where.</li>
+      </ul>
+  <h3 id="private-channels">Let the bot into a private channel</h3>
+  <p>A private channel or category hides itself from everyone, the bot included, even though the bot has its
+  permissions for the server. To let it in:</p>
+  <ol>
+    <li>Right-click the channel and choose <strong>Edit Channel</strong>.</li>
+  </ol>
+  <figure class="narrow"><img src="images/discord-channel-edit.png" alt="Right-click menu of a channel with Edit Channel" loading="lazy"></figure>
+  <ol start="2">
+    <li>Open <strong>Permissions</strong>. Under <strong>Roles/Members</strong>, press <strong>+</strong> and add the <strong>OneLastDua</strong> role.</li>
+  </ol>
+  <figure><img src="images/discord-channel-permissions.png" alt="Channel settings: open Permissions, then press + next to Roles/Members and add OneLastDua" loading="lazy"></figure>
+  <ol start="3">
+    <li>With <strong>OneLastDua</strong> selected, allow <strong>View Channel</strong> (green ✓).</li>
+  </ol>
+  <figure><img src="images/discord-channel-view.png" alt="The OneLastDua role selected, with View Channel allowed" loading="lazy"></figure>
+  <ol start="4">
+    <li>Search for <strong>send messages</strong> and allow it too. Save the changes.</li>
+  </ol>
+  <figure><img src="images/discord-channel-send.png" alt="Search for send messages and allow it for OneLastDua" loading="lazy"></figure>
+  <p>Not needed for <code>/dua-all</code>: it works in any voice chat where members can use it.</p>
+
+  <p><strong>Permissions the bot needs:</strong> View Channels and Send Messages, nothing more.
+  <strong>Removing the bot</strong> deletes your server’s settings.</p>
+</section>
+
+
+<!-- ============================================================ PRIVACY -->
+<section id="privacy">
+  <h2>Privacy</h2>
+  <p class="intro">OneLastDua stores the least it can, and deletes it as soon as it can.</p>
+  <div class="table-scroll"><table>
+    <tr><th>What is stored</th><th>Kept until</th></tr>
+    <tr><td>Your settings (your Discord ID, the server ID if they are for one server, your choices)</td><td>You delete your data</td></tr>
+    <tr><td>Your Telegram link (your Discord ID, your Telegram chat number, and a one-time link code while you link)</td><td>You delete your data, or you block the Telegram bot. The link code is deleted once used, or after 10 minutes.</td></tr>
+    <tr><td>Server settings (server ID, bot channel)</td><td>The bot is removed from the server</td></tr>
+    <tr><td>When you joined the call (your Discord ID, server ID, start time)</td><td>You leave, or 48 hours pass</td></tr>
+    <tr><td>“No bot channel yet” notice already sent</td><td>The server sets a channel, you delete your data, or the bot is removed</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Never stored:</strong> messages, voice, usernames, or who was online when.</li>
+    <li><strong>Only people who turned it on are tracked.</strong> Everyone else’s voice activity is never written anywhere.</li>
+    <li>The full <a href="privacy.html">Privacy Policy</a> has every detail.</li>
+    <li><strong>Delete everything about you:</strong> <code>/onelastdua</code> → <strong>Delete my data</strong>.</li>
+    <li><strong>No open ports.</strong> The app only connects out, encrypted, to Discord and (if turned on) Telegram.
+    Nothing can connect to it. No tracking, no analytics, no remote control, no automatic updates.</li>
+    <li><strong>Our bot</strong> keeps this data on the maintainers’ own computer, in one file. Nobody else receives it.</li>
+    <li><strong>Your own bot</strong> keeps it in one file on your computer (<code>onelastdua.db</code>), readable only by you.</li>
+  </ul>
+</section>
+
+
+<!-- ============================================================ INSTALL -->
+<section id="install">
+  <h2>Run your own</h2>
+  <p class="intro">Optional. Most people simply <a href="#add">add our bot</a>. If you prefer your own copy,
+  it takes about 10 minutes and no programming: you create a bot in Discord, download the app,
+  and answer three questions. The <a href="#admins">admin settings</a> work the same way.</p>
+
+  <div class="note">The bot works while your computer is on and awake. When the computer
+  sleeps or is off, no reminders are sent.</div>
+
+  <ol class="steps">
+    <li>
+      <h3>Create your Discord bot</h3>
+      <ol>
+        <li>Open the <a href="https://discord.com/developers/applications">Discord Developer Portal</a> and log in.</li>
+        <li>Press <strong>New Application</strong>, choose any name you like, accept the terms, and press <strong>Create</strong>.</li>
+      </ol>
+      <figure><img src="images/discord-new-application.png" alt="Discord Developer Portal, Applications page: press New Application" loading="lazy"></figure>
+      <figure><img src="images/discord-create-app.png" alt="The Create a new app window: choose any name, accept the terms, then press Create" loading="lazy"></figure>
+      <ol start="3">
+        <li>Open the <strong>Bot</strong> page and press <strong>Reset Token</strong>, then <strong>Copy</strong>. Keep this token for step 3.</li>
+      </ol>
+      <figure><img src="images/discord-bot-token.png" alt="The Bot page: open Bot in the menu, then press Reset Token and copy the token" loading="lazy"></figure>
+      <div class="warn">⚠️ The token is the password of your bot. Never share it, post it, or show it in a screenshot.
+      If it ever leaks, press <strong>Reset Token</strong> again: the old one stops working.</div>
+      <p>Leave the three <em>Privileged Gateway Intents</em> switched off. OneLastDua does not need them.</p>
+    </li>
+
+    <li>
+      <h3>Download the app</h3>
+      <p>Download the file for your computer from the
+      <a href="https://github.com/mohamed-mamado/OneLastDua/releases/latest">download page</a>, and unzip it into a folder of its own.
+      Keep the folder: your settings are saved next to the app.</p>
+
+      <div class="tabs" role="tablist" aria-label="Your system">
+        <button role="tab" data-system="windows" aria-selected="true">Windows</button>
+        <button role="tab" data-system="macos" aria-selected="false">Mac</button>
+        <button role="tab" data-system="linux" aria-selected="false">Linux</button>
+      </div>
+
+      <div data-system-panel="windows">
+        <p>Download <code>onelastdua-windows-x86_64.zip</code>. Right-click it, choose <strong>Extract All</strong>, then open the new folder.</p>
+        <p>The first time you double-click <code>onelastdua.exe</code>, Windows may show <strong>“Windows protected your PC”</strong>.
+        Press <strong>More info</strong>, then <strong>Run anyway</strong>. Windows only asks once.</p>
+      </div>
+
+      <div data-system-panel="macos" hidden>
+        <p>Download <code>onelastdua-macos-universal.zip</code> (it works on every Mac, Apple Silicon and Intel) and double-click it to unzip.</p>
+        <p>The first time you double-click <code>onelastdua</code>, macOS says it can’t verify the app. Press <strong>Done</strong>, then:</p>
+        <ol>
+          <li>Open <strong>System Settings → Privacy &amp; Security</strong>.</li>
+          <li>Scroll down. Next to “onelastdua was blocked”, press <strong>Open Anyway</strong>, and confirm with your password.</li>
+          <li>Double-click <code>onelastdua</code> again. It opens in a Terminal window.</li>
+        </ol>
+      </div>
+
+      <div data-system-panel="linux" hidden>
+        <p>Download <code>onelastdua-linux-x86_64.zip</code>, or <code>onelastdua-linux-arm64.zip</code> for a Raspberry Pi or an ARM server.
+        Both run on any Linux distribution.</p>
+<pre><code>unzip onelastdua-linux-x86_64.zip
+cd onelastdua-linux-x86_64
+./onelastdua</code></pre>
+      </div>
+    </li>
+
+    <li>
+      <h3>Start it and answer the questions</h3>
+      <p>Double-click the app (on Linux, run <code>./onelastdua</code>). A window opens and asks:</p>
+      <ol>
+        <li><strong>Your Discord bot token.</strong> Paste it (<kbd>Ctrl</kbd>+<kbd>V</kbd>, or right-click) and press <kbd>Enter</kbd>.
+        The app checks it with Discord right away and shows your bot’s name.</li>
+        <li><strong>Also offer Telegram?</strong> Press <kbd>Enter</kbd> for no. Most people only need Discord.
+        If you want it, see <a href="#telegram-self-hosting">Telegram for your own bot</a> first.</li>
+        <li><strong>How should OneLastDua run?</strong> Press <kbd>Enter</kbd> for the recommended choice:
+        it runs in the background and starts by itself whenever you log in. You can then close the window.</li>
+      </ol>
+      <p>Your answers are saved in <code>config.toml</code> in the app’s folder. Next time you open the app,
+      it only asks the last question.</p>
+    </li>
+
+    <li>
+      <h3>Add the bot to your server</h3>
+      <ol>
+        <li>In the <a href="https://discord.com/developers/applications">Developer Portal</a>, open your app’s <strong>Installation</strong> page.</li>
+        <li>Under <strong>Installation Contexts</strong>, untick <strong>User Install</strong> and keep <strong>Guild Install</strong>: OneLastDua only works in servers.</li>
+        <li>Scroll to <strong>Guild Install</strong> and add <strong>bot</strong> to the scopes, then choose the permissions
+        <strong>View Channels</strong> and <strong>Send Messages</strong>. Without <strong>bot</strong>, the commands appear but the bot never joins your server.</li>
+      </ol>
+      <figure><img src="images/discord-install-scopes.png" alt="Default Install Settings: add bot to the Guild Install scopes, then choose View Channels and Send Messages" loading="lazy"></figure>
+      <ol start="4">
+        <li>Copy the <strong>Install Link</strong> at the top of the page, open it, choose your server, and press <strong>Authorize</strong>.</li>
+      </ol>
+      <figure><img src="images/discord-install-link.png" alt="The Installation page: copy the Install Link" loading="lazy"></figure>
+      <p>Adding the bot does nothing on its own: members only get reminders after they turn them on.</p>
+    </li>
+
+  </ol>
+
+  <h3 id="telegram-self-hosting">Optional: Telegram for your own bot</h3>
+  <p>If you don’t set this up, Discord simply never shows Telegram as a choice.</p>
+  <ol class="steps">
+    <li>
+      <h3>Create a Telegram bot</h3>
+      <p>In Telegram, open <a href="https://t.me/BotFather">@BotFather</a> (Telegram’s official bot for creating bots) and send <code>/newbot</code>.
+      Choose a name (for example <em>OneLastDua</em>) and a username that ends in <code>bot</code>.
+      BotFather replies with a <strong>token</strong>. Keep it secret, like your Discord token.</p>
+    </li>
+    <li>
+      <h3>Give the token to OneLastDua</h3>
+      <p><strong>New setup:</strong> answer <kbd>y</kbd> to “Also offer reminders on Telegram?” and paste the token.</p>
+      <p><strong>Already set up without Telegram?</strong> Stop the bot (<a href="#manage">how</a>), delete <code>config.toml</code>
+      in its folder, and open the app again. The setup asks all its questions again.
+      Everyone’s settings stay: they are in <code>onelastdua.db</code>.</p>
+    </li>
+  </ol>
+  <h3 id="manage">Stop, start, update</h3>
+  <p>To type a command, open a terminal in the app’s folder:</p>
+  <div class="tabs" role="tablist" aria-label="Your system">
+    <button role="tab" data-system="windows" aria-selected="true">Windows</button>
+    <button role="tab" data-system="macos" aria-selected="false">Mac</button>
+    <button role="tab" data-system="linux" aria-selected="false">Linux</button>
+  </div>
+  <div data-system-panel="windows">
+    <p>Open the app’s folder, click the address bar at the top, type <code>powershell</code>, and press <kbd>Enter</kbd>.</p>
+    <div class="table-scroll"><table>
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td><code>.\onelastdua stop</code></td><td>Stops the bot and turns off starting at login.</td></tr>
+      <tr><td><code>.\onelastdua autostart on</code></td><td>Starts it in the background again, and at every login.</td></tr>
+      <tr><td><code>.\onelastdua help</code></td><td>Shows all commands.</td></tr>
+    </table></div>
+    <p>You can also turn off starting at login in <strong>Task Manager → Startup apps</strong>.</p>
+  </div>
+  <div data-system-panel="macos" hidden>
+    <p>Open <strong>Terminal</strong>, type <code>cd </code> (with a space), drag the app’s folder into the window, and press <kbd>Enter</kbd>.</p>
+    <div class="table-scroll"><table>
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td><code>./onelastdua stop</code></td><td>Stops the bot and turns off starting at login.</td></tr>
+      <tr><td><code>./onelastdua autostart on</code></td><td>Starts it in the background again, and at every login.</td></tr>
+      <tr><td><code>./onelastdua help</code></td><td>Shows all commands.</td></tr>
+    </table></div>
+  </div>
+  <div data-system-panel="linux" hidden>
+    <div class="table-scroll"><table>
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td><code>./onelastdua stop</code></td><td>Stops the bot and turns off starting at login.</td></tr>
+      <tr><td><code>./onelastdua autostart on</code></td><td>Starts it in the background again (a systemd user service), and at every login.</td></tr>
+      <tr><td><code>./onelastdua help</code></td><td>Shows all commands.</td></tr>
+    </table></div>
+    <p>On a server, to keep it running without logging in: <code>loginctl enable-linger</code>.
+    Its messages: <code>journalctl --user -u onelastdua.service</code>.</p>
+  </div>
+
+  <ul>
+    <li><strong>Update:</strong> stop the bot, replace the app file with the new one, and start it again.
+    Keep <code>config.toml</code> and <code>onelastdua.db</code>: they hold your token and everyone’s settings.</li>
+    <li><strong>Uninstall:</strong> stop the bot, then delete its folder. Remove the bot from your servers in Discord if you like.</li>
+    <li><strong>Only one copy runs at a time.</strong> Opening it again while it runs just says it is already running.</li>
+  </ul>
+</section>
+
+
+<!-- ============================================================ HELP -->
+<section id="help">
+  <h2>Help</h2>
+  <details>
+    <summary>“Discord rejected this token”</summary>
+    The token was copied wrong or was reset. In the Developer Portal, open <strong>Bot</strong>, press
+    <strong>Reset Token</strong>, and paste the new one.
+  </details>
+  <details>
+    <summary>“OneLastDua is already running”</summary>
+    It is already working, probably in the background. Nothing to do. To stop it, see <a href="#manage">Stop, start, update</a>.
+  </details>
+  <details>
+    <summary>Telegram isn’t offered in Discord</summary>
+    That bot has no Telegram set up. If it’s your own bot, see <a href="#telegram-self-hosting">Telegram for your own bot</a>.
+  </details>
+  <details>
+    <summary>The bot is offline</summary>
+    A self-hosted bot runs on the computer where it was installed: that computer must be on, awake, and online.
+  </details>
+  <details>
+    <summary>I closed the window and the bot stopped</summary>
+    You chose to run it in the window. Open the app again and press <kbd>Enter</kbd> at
+    “How should OneLastDua run?” to run it in the background instead.
+  </details>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    OneLastDua is free and open source, released into the public domain (<a href="https://unlicense.org/">The Unlicense</a>).
+    Use it, copy it, change it: it is yours.<br>
+    <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a>
+  </div>
+</footer>
+
+<script>
+// Show the instructions for the visitor's system. Runs only in the browser; nothing is sent anywhere.
+(function () {
+  function choose(system) {
+    document.querySelectorAll("[data-system]").forEach(function (tab) {
+      tab.setAttribute("aria-selected", String(tab.dataset.system === system));
+    });
+    document.querySelectorAll("[data-system-panel]").forEach(function (panel) {
+      panel.hidden = panel.dataset.systemPanel !== system;
+    });
+  }
+  document.querySelectorAll("[data-system]").forEach(function (tab) {
+    tab.addEventListener("click", function () { choose(tab.dataset.system); });
+  });
+  var platform = navigator.userAgent;
+  if (/Mac/.test(platform) && !/iPhone|iPad/.test(platform)) choose("macos");
+  else if (/Linux|X11/.test(platform) && !/Android/.test(platform)) choose("linux");
+})();
+</script>
+</body>
+</html>

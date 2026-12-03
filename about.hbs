@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Third-party licenses · OneLastDua</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:860px;margin:2em auto;padding:0 16px}pre{white-space:pre-wrap;background:#f3f4f8;padding:12px;border-radius:8px}</style>
+</head>
+<body>
+<h1>Third-party licenses</h1>
+<p>OneLastDua itself is in the public domain (The Unlicense). The app includes these open-source
+libraries, each under its own license, reproduced below as those licenses require.</p>
+<ul>
+{{#each overview}}<li><a href="#{{id}}">{{name}}</a> ({{count}})</li>
+{{/each}}</ul>
+{{#each licenses}}
+<h2 id="{{id}}">{{name}}</h2>
+<p>Used by:</p>
+<ul>
+{{#each used_by}}<li>{{crate.name}} {{crate.version}}</li>
+{{/each}}</ul>
+<pre>{{text}}</pre>
+{{/each}}
+</body>
+</html>

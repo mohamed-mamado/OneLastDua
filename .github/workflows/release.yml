@@ -1,0 +1,171 @@
+# Builds the downloads for every system, tests each one on its own system,
+# and, for a version tag (for example v1.0.0), creates a draft GitHub Release
+# for the maintainer to review and publish.
+#
+# Run it by hand ("Run workflow") to build and test without releasing.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RUST_VERSION: "1.100.1"
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Linux builds are static (musl), so they run on any distribution.
+          - name: linux-x86_64
+            os: ubuntu-24.04
+            target: x86_64-unknown-linux-musl
+          - name: linux-arm64
+            os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-musl
+          - name: windows-x86_64
+            os: windows-2025
+            target: x86_64-pc-windows-msvc
+          # One universal file for Apple Silicon and Intel Macs.
+          - name: macos-universal
+            os: macos-15
+            target: aarch64-apple-darwin x86_64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      # `musl-gcc` compiles the C parts (ring, SQLite) for the static Linux builds.
+      CC_x86_64_unknown_linux_musl: musl-gcc
+      CC_aarch64_unknown_linux_musl: musl-gcc
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-rust
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Install musl tools and zip
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends musl-tools zip
+
+      - name: Test
+        if: runner.os != 'macOS'
+        run: cargo test --locked --target ${{ matrix.target }}
+
+      - name: Build (Linux, Windows)
+        if: runner.os != 'macOS'
+        run: |
+          cargo build --release --locked --target ${{ matrix.target }}
+          mkdir -p out
+          cp "target/${{ matrix.target }}/release/onelastdua$([[ $RUNNER_OS == Windows ]] && echo .exe)" out/
+
+      - name: Check that the Linux build is static
+        if: runner.os == 'Linux'
+        run: |
+          file out/onelastdua
+          file out/onelastdua | grep -Eq "statically linked|static-pie linked"
+
+      - name: Test and build (macOS, both chips)
+        if: runner.os == 'macOS'
+        run: |
+          cargo test --locked --target aarch64-apple-darwin
+          cargo build --release --locked --target aarch64-apple-darwin
+          cargo build --release --locked --target x86_64-apple-darwin
+          mkdir -p out
+          lipo -create -output out/onelastdua \
+            target/aarch64-apple-darwin/release/onelastdua \
+            target/x86_64-apple-darwin/release/onelastdua
+          # Apple Silicon only runs signed code. Joining the two builds can break the
+          # linker's ad-hoc signature, so sign the joined file again (ad hoc, no identity).
+          codesign --force --sign - out/onelastdua
+          codesign --verify --verbose out/onelastdua
+          lipo -archs out/onelastdua | grep -q x86_64
+          lipo -archs out/onelastdua | grep -q arm64
+
+      - name: Smoke test
+        timeout-minutes: 5
+        run: bash .github/scripts/smoke-test.sh out/onelastdua*
+
+      # The libraries built into the app (MIT, ISC, BSD, ...) require their license notices in
+      # every copy. Settings: about.toml and about.hbs. Fails if a dependency uses another license.
+      - name: Third-party license notices
+        run: |
+          cargo install --locked cargo-about --version 0.9.3 --features cli
+          cargo about generate --locked about.hbs -o THIRD-PARTY-LICENSES.html
+
+      - name: Package
+        run: |
+          package="onelastdua-${{ matrix.name }}"
+          mkdir "$package"
+          cp out/onelastdua* config.example.toml README.md LICENSE THIRD-PARTY-LICENSES.html "$package/"
+          if [[ $RUNNER_OS == Windows ]]; then
+            7z a -tzip "$package.zip" "$package"
+          else
+            zip -r "$package.zip" "$package"
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: onelastdua-${{ matrix.name }}
+          path: onelastdua-${{ matrix.name }}.zip
+          if-no-files-found: error
+
+  # The universal macOS file was built and tested on Apple Silicon; run it on an Intel Mac too.
+  test-macos-intel:
+    name: Test macos-universal on Intel
+    needs: build
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: onelastdua-macos-universal
+      - run: |
+          unzip onelastdua-macos-universal.zip
+          bash .github/scripts/smoke-test.sh onelastdua-macos-universal/onelastdua
+
+  release:
+    name: Draft GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, test-macos-intel]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      # Signed build provenance, so anyone can check a download was built here from this repo:
+      # gh attestation verify <file> --repo <owner>/OneLastDua
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          merge-multiple: true
+      # GitHub only signs builds of public repositories on free plans.
+      # https://docs.github.com/en/actions/concepts/security/artifact-attestations
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        if: ${{ !github.event.repository.private }}
+        with:
+          subject-path: onelastdua-*.zip
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          sha256sum onelastdua-*.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release create "$TAG" onelastdua-*.zip SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "OneLastDua $TAG"

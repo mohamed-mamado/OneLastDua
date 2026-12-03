@@ -1,0 +1,11 @@
+# OneLastDua configuration.
+# Copy this file to `config.toml` next to the app, then fill in your values.
+# Never share config.toml or upload it anywhere: it contains your bot's secret token.
+
+# Your Discord bot token, from https://discord.com/developers/applications
+# (your app → Bot → Reset Token). Treat it like a password.
+discord_token = "replace-me"
+
+# Optional: your Telegram bot token, from @BotFather in Telegram (/newbot).
+# Leave it as "replace-me" to keep Telegram reminders off.
+telegram_token = "replace-me"

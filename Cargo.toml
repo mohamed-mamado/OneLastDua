@@ -1,0 +1,56 @@
+[package]
+name = "onelastdua"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = "A Discord bot that reminds you to read the Kaffarat al-Majlis dua when you leave a voice channel."
+license = "Unlicense"
+publish = false
+
+[dependencies]
+# SQLite, compiled into the app so users install nothing.
+# `fallible_uint` stores Discord IDs (u64) safely: out-of-range values are an error, never truncated.
+rusqlite = { version = "=0.43.0", default-features = false, features = ["bundled", "fallible_uint"] }
+
+# Discord: gateway connection, REST API, and data types. Encrypted with rustls and
+# the operating system's certificate store. No cache, no compression.
+twilight-gateway = { version = "=0.18.0", default-features = false, features = ["rustls-platform-verifier"] }
+twilight-http = { version = "=0.18.0", default-features = false, features = ["rustls-platform-verifier"] }
+twilight-model = "=0.18.0"
+
+# TLS engine for all connections. `ring` is the crypto provider; TLS 1.2 is disabled (TLS 1.3 only).
+rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std"] }
+
+# Telegram: plain HTTPS requests to the Bot API. These are the same HTTP and TLS crates
+# twilight-http already uses (same versions), so Telegram adds no new code to the app.
+# `https_only` plus rustls with the operating system's certificate store.
+hyper = { version = "1.13.0", default-features = false, features = ["client", "http1"] }
+hyper-util = { version = "0.1.21", default-features = false, features = ["client-legacy", "http1", "tokio"] }
+hyper-rustls = { version = "=0.27.10", default-features = false, features = ["http1", "rustls-platform-verifier"] }
+http = { version = "1.6.0", default-features = false, features = ["std"] }
+http-body-util = { version = "0.1.5", default-features = false }
+bytes = { version = "1.12.2", default-features = false, features = ["std"] }
+serde_json = { version = "1.0.154", default-features = false, features = ["std"] }
+
+# Single-threaded async runtime: enough for this bot and lightest on resources.
+# `sync` carries Telegram events from the polling task to the main loop.
+tokio = { version = "1.54.1", default-features = false, features = ["rt", "macros", "time", "signal", "sync"] }
+
+# Reading config.toml.
+serde = { version = "1.0.229", default-features = false, features = ["derive", "std"] }
+toml = { version = "1.2.1", default-features = false, features = ["parse", "serde", "std"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+dbg_macro = "deny"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

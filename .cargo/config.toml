@@ -1,0 +1,5 @@
+# Windows: build the C runtime into the app, so it starts on every Windows 10
+# and 11 PC without the "Visual C++ Redistributable" installed.
+# https://doc.rust-lang.org/reference/linkage.html#static-and-dynamic-c-runtimes
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

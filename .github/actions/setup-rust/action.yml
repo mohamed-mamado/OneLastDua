@@ -1,0 +1,38 @@
+# Installs the exact Rust version the project is built and tested with.
+# rustup is installed first on runners that lack it, using the official
+# installer from https://rustup.rs over HTTPS.
+name: Set up Rust
+description: Install the pinned Rust toolchain and extra build targets.
+inputs:
+  targets:
+    description: Extra build targets, separated by spaces.
+    required: false
+    default: ""
+  components:
+    description: Extra components, separated by commas (for example "rustfmt,clippy").
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Install rustup if missing
+      shell: bash
+      run: |
+        if ! command -v rustup >/dev/null; then
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
+            | sh -s -- -y --profile minimal --default-toolchain none
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+        fi
+    - name: Install Rust ${{ env.RUST_VERSION }}
+      shell: bash
+      env:
+        TARGETS: ${{ inputs.targets }}
+        COMPONENTS: ${{ inputs.components }}
+      run: |
+        export PATH="$HOME/.cargo/bin:$PATH"
+        arguments=(--profile minimal)
+        if [[ -n "$COMPONENTS" ]]; then arguments+=(--component "$COMPONENTS"); fi
+        for target in $TARGETS; do arguments+=(--target "$target"); done
+        rustup toolchain install "$RUST_VERSION" "${arguments[@]}"
+        rustup default "$RUST_VERSION"
+        rustc --version

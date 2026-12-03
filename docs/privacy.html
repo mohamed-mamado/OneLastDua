@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · OneLastDua</title>
+<meta name="description" content="What the OneLastDua bot stores, why, for how long, and how to delete it.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="top" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="favicon.png" alt="" width="28" height="28"> OneLastDua</a>
+    <a class="link" href="index.html">Home</a>
+    <a class="link" href="terms.html">Terms</a>
+  </div>
+</nav>
+
+<main class="wrap">
+<section>
+  <h2>Privacy Policy</h2>
+  <p class="intro">Last updated: 3 December 2026</p>
+
+  <p>This policy covers the official OneLastDua bot on Discord and its Telegram bot
+  (@OneLastDuaBot). They are run by the maintainer of the OneLastDua project on GitHub, who is
+  responsible for this data (the “controller”) and can be reached at <a href="mailto:onelastdua.bot@gmail.com">onelastdua.bot@gmail.com</a>.
+  OneLastDua is open source: copies that other people run themselves are operated by them, not by us.</p>
+
+  <h3>The short version</h3>
+  <ul>
+    <li>We store only what the bot needs to send your reminders, and delete it as soon as it can.</li>
+    <li>We never store messages, voice, usernames, or who was online when.</li>
+    <li>Nothing is sold or shared. Data only goes to Discord or Telegram to deliver your reminders.</li>
+    <li>You can delete everything about you at any time: <code>/onelastdua</code> → <strong>Delete my data</strong>.</li>
+  </ul>
+
+  <h3>What we store</h3>
+  <div class="table-scroll"><table>
+    <tr><th>Data</th><th>Why</th><th>Kept until</th></tr>
+    <tr><td>Your settings: your Discord user ID, the server ID if the settings are for one server, and your choices</td>
+        <td>To know whether, where, and when to remind you</td><td>You delete your data. Settings for one
+        server are also deleted when the bot is removed from that server.</td></tr>
+    <tr><td>Your Telegram link: your Discord user ID and your Telegram chat ID</td>
+        <td>To send your reminders on Telegram, if you chose it</td><td>You delete your data, or you block the Telegram bot</td></tr>
+    <tr><td>A one-time Telegram link code (your Discord user ID, a random code, its creation time)</td>
+        <td>To connect your Telegram chat to your Discord account</td><td>Used, or 10 minutes pass</td></tr>
+    <tr><td>Server settings: the server ID and the chosen bot channel ID</td>
+        <td>To post reminders in the channel admins chose</td><td>The bot is removed from the server</td></tr>
+    <tr><td>Call start time: your Discord user ID, the server ID, and when you joined a voice channel</td>
+        <td>To check the minimum call time you chose</td><td>You leave the call, or 48 hours pass</td></tr>
+    <tr><td>A note that we already told you a server has no bot channel (your Discord user ID, the server ID)</td>
+        <td>So we tell you only once</td><td>The server sets a bot channel, you delete your data, or the bot is removed</td></tr>
+  </table></div>
+  <p>Call start times are stored <strong>only for people who turned reminders on</strong>. Everyone else’s voice
+  activity is never written anywhere.</p>
+
+  <h3>What the bot sees but does not store</h3>
+  <ul>
+    <li><strong>Voice channel changes</strong> in servers it is in (who joins, moves, or leaves a voice channel), which
+    Discord sends to the bot. It keeps a short list of who is in which channel in memory only; the list disappears
+    when the bot restarts and is never written to disk.</li>
+    <li><strong>Commands you use</strong> (<code>/onelastdua</code>, <code>/dua-all</code>) and your button presses, only to answer them.</li>
+    <li><strong>On Telegram</strong>, only <code>/start</code> messages sent to the bot in private chats, and only the chat ID and the text.
+    Your name, phone number, and other details are never read or stored.</li>
+  </ul>
+  <p>The bot cannot read server messages: it does not ask Discord for message content.</p>
+
+  <h3>Where it is stored</h3>
+  <p>In one database file on the maintainers’ own computer, readable only by the account that runs the bot.
+  The bot opens no network ports, so nothing can connect to it from outside. It only connects out, encrypted,
+  to Discord and Telegram. There is no tracking, no analytics, and no advertising.</p>
+
+  <h3>Sharing</h3>
+  <p>We do not sell, rent, or share your data with anyone. To deliver a reminder, the bot sends it through
+  Discord or Telegram, whose own privacy policies apply to their services.</p>
+
+  <h3>Why we may use it</h3>
+  <p>Your consent: nothing is stored about you until you turn reminders on yourself with
+  <code>/onelastdua</code>. You can withdraw it at any time by deleting your data.</p>
+
+  <h3>Your rights and choices</h3>
+  <ul>
+    <li><strong>See your data:</strong> run <code>/onelastdua</code> to see your settings.</li>
+    <li><strong>Correct it:</strong> change your settings with <code>/onelastdua</code>.</li>
+    <li><strong>Pause reminders</strong> or <strong>delete all your data:</strong> run <code>/onelastdua</code> and press the button.</li>
+    <li><strong>No longer in a server with the bot?</strong> Email <a href="mailto:onelastdua.bot@gmail.com">onelastdua.bot@gmail.com</a> with your Discord user ID,
+    and we delete everything about you.</li>
+    <li><strong>Server admins:</strong> removing the bot from a server deletes that server’s settings.</li>
+    <li>You may also object to how we use your data, or complain to your country’s data protection authority.</li>
+  </ul>
+  <p>We answer every request within 30 days.</p>
+
+  <h3>Children</h3>
+  <p>OneLastDua is used through Discord and Telegram, so their minimum age rules apply.</p>
+
+  <h3>Changes</h3>
+  <p>If this policy changes, we update this page and its date. The bot never starts collecting new kinds of
+  data without this page saying so first.</p>
+
+  <h3>Contact</h3>
+  <p>For anything about your data, email <a href="mailto:onelastdua.bot@gmail.com">onelastdua.bot@gmail.com</a>. Please don’t post personal details in public
+  GitHub issues; use them only for bugs and ideas: <a href="https://github.com/mohamed-mamado/OneLastDua/issues">GitHub issues</a>.</p>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><a href="index.html">OneLastDua</a> · <a href="terms.html">Terms of Service</a></div>
+</footer>
+</body>
+</html>
